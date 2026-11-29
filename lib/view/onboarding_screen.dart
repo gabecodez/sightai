@@ -37,20 +37,17 @@ class OnboardingScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
               TextButton(
-              onPressed: () async {
-                await launchUrl(
-                  Uri.parse('https://sightai.dev/#legal-disclaimer'),
-                  mode: LaunchMode.externalApplication,
-                );
-              },
-              child: const Text(
-                'View Privacy Policy',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                onPressed: () async {
+                  await launchUrl(
+                    Uri.parse('https://sightai.dev/#legal-disclaimer'),
+                    mode: LaunchMode.externalApplication,
+                  );
+                },
+                child: const Text(
+                  'View Privacy Policy',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
               ),
-            ),
             ],
           ),
         ),
