@@ -17,6 +17,8 @@ class CameraScreen extends StatefulWidget {
 
 class _CameraScreenState extends State<CameraScreen> {
   int _selectedIndex = 0;
+  String? _description;
+  WikipediaResult? _wikipedia;
 
   // Shows camera or gallery failures without stopping the rest of the screen.
   void _reportIssue(String prefix, Object error) {
@@ -26,11 +28,8 @@ class _CameraScreenState extends State<CameraScreen> {
     ).showSnackBar(SnackBar(content: Text('$prefix: $error')));
   }
 
-  // Show the image description and matching wiki if available.
-  Future<void> _showDescriptionPopup(
-    BuildContext context,
-    String description,
-  ) async {
+  // Loads related Wikipedia content before showing the description in the camera frame.
+  Future<void> _showDescription(String description) async {
     final wikipediaService = WikipediaService();
     WikipediaResult? wikipedia;
     try {
@@ -39,73 +38,122 @@ class _CameraScreenState extends State<CameraScreen> {
       wikipediaService.dispose();
     }
 
-    if (!context.mounted) return;
-    final wiki = wikipedia;
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        final colorScheme = Theme.of(dialogContext).colorScheme;
-        return AlertDialog(
-          title: const Text('Image description'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+    if (!mounted) return;
+    setState(() {
+      _description = description;
+      _wikipedia = wikipedia;
+    });
+  }
+
+  void _closeDescription() {
+    setState(() {
+      _description = null;
+      _wikipedia = null;
+    });
+  }
+
+  // Displays the image description and Wikipedia result.
+  // Todo: Move into a separate file for better organization.
+  Widget _descriptionPanel(
+    BuildContext context,
+    String description,
+    WikipediaResult? wikipedia,
+  ) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return ColoredBox(
+      color: colorScheme.surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
+            child: Row(
               children: [
-                Text(description),
-                if (wiki != null) ...[
-                  const SizedBox(height: 20),
-                  const Divider(),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Wikipedia',
-                    style: Theme.of(dialogContext).textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w800),
+                Expanded(
+                  child: Text(
+                    'Image description',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    wiki.title,
-                    style: Theme.of(dialogContext).textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(wiki.extract),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () async {
-                      try {
-                        final launched = await launchUrl(
-                          wiki.articleUrl,
-                          mode: LaunchMode.externalApplication,
-                        );
-                        if (!launched) {
-                          throw Exception(
-                            'Wikipedia link could not be opened.',
-                          );
-                        }
-                      } catch (error) {
-                        if (!mounted) return;
-                        _reportIssue('Could not open Wikipedia', error);
-                      }
-                    },
-                    icon: const Icon(Icons.open_in_new_rounded),
-                    label: const Text('Open Wikipedia'),
-                  ),
-                ],
+                ),
+                IconButton(
+                  tooltip: 'Back to camera',
+                  onPressed: _closeDescription,
+                  icon: const Icon(Icons.close_rounded),
+                ),
               ],
             ),
           ),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              style: FilledButton.styleFrom(
-                foregroundColor: colorScheme.onPrimary,
+          Divider(height: 1, color: colorScheme.outlineVariant),
+          // Scrollable content area for description and Wiki results.
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+              child: SelectionArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      description,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: 18,
+                        height: 1.55,
+                      ),
+                    ),
+                    if (wikipedia != null) ...[
+                      const SizedBox(height: 24),
+                      Divider(color: colorScheme.outlineVariant),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Wikipedia',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        wikipedia.title,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        wikipedia.extract,
+                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          try {
+                            final launched = await launchUrl(
+                              wikipedia.articleUrl,
+                              mode: LaunchMode.externalApplication,
+                            );
+                            if (!launched) {
+                              throw Exception(
+                                'Wikipedia link could not be opened.',
+                              );
+                            }
+                          } catch (error) {
+                            if (!mounted) return;
+                            _reportIssue('Could not open Wikipedia', error);
+                          }
+                        },
+                        icon: const Icon(Icons.open_in_new_rounded),
+                        label: const Text('Open Wikipedia'),
+                      ),
+                    ],
+                  ],
+                ),
               ),
-              child: const Text('Close'),
             ),
-          ],
-        );
-      },
+          ),
+        ],
+      ),
     );
   }
 
@@ -205,6 +253,8 @@ class _CameraScreenState extends State<CameraScreen> {
         }
 
         final hasImage = vm.imageBytes != null;
+        final description = _description;
+        final wikipedia = _wikipedia;
 
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -236,7 +286,9 @@ class _CameraScreenState extends State<CameraScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(27),
                       child: SizedBox.expand(
-                        child: vm.isSwitchingCamera
+                        child: description != null
+                            ? _descriptionPanel(context, description, wikipedia)
+                            : vm.isSwitchingCamera
                             ? Center(
                                 child: CircularProgressIndicator(
                                   color: colorScheme.primary,
@@ -406,7 +458,11 @@ class _CameraScreenState extends State<CameraScreen> {
                     top: false,
                     minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                     child: _actionTray(
-                      hasImage ? _reviewActions(vm) : _liveCameraActions(vm),
+                      description != null
+                          ? _descriptionActions(colorScheme)
+                          : hasImage
+                          ? _reviewActions(vm)
+                          : _liveCameraActions(vm),
                       colorScheme,
                     ),
                   ),
@@ -572,6 +628,28 @@ class _CameraScreenState extends State<CameraScreen> {
     );
   }
 
+  Widget _descriptionActions(ColorScheme colorScheme) {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: _closeDescription,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colorScheme.onSurface,
+          minimumSize: const Size(0, 58),
+          side: BorderSide(color: colorScheme.outline),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+        ),
+        icon: const Icon(Icons.arrow_back_rounded),
+        label: const Text(
+          'Back to camera',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
+    );
+  }
+
   // Buttons shown after an image has been taken.
   Widget _reviewActions(CameraViewModel vm) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -621,7 +699,7 @@ class _CameraScreenState extends State<CameraScreen> {
                       try {
                         final description = await vm.generateDesc();
                         if (!mounted) return;
-                        await _showDescriptionPopup(context, description);
+                        await _showDescription(description);
                       } catch (error) {
                         _reportIssue('AI error', error);
                       } finally {
