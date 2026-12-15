@@ -210,12 +210,12 @@ function App() {
             <section className="hero section-container" id="home">
           <div className="hero-copy">
             <h1>
-              SightAI helps people with visual impairments better understand
+              Helping people better understand
               their surroundings
             </h1>
 
             <p className="hero-description">
-              Powered by artificial intelligence
+              Artificial intelligence-powered tools for helping those with visual impairments.
             </p>
 
             <div className="hero-actions">
