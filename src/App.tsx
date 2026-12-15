@@ -6,18 +6,25 @@ const currentYear = new Date().getFullYear()
 
 const features = [
   {
-    number: '01',
+    number: '',
     icon: '◉',
-    title: 'AI Image Descriptions',
+    title: 'AI Scene Descriptions',
     description:
       'Understand the world around you with AI-generated descriptions of images and everyday surroundings.',
   },
   {
-    number: '03',
+    number: '',
     icon: '◖',
     title: 'High Contrast Mode',
     description:
       'Access a dedicated experience designed around the needs of people with visual impairments.',
+  },
+  {
+    number: '',
+    icon: '🔊',
+    title: 'Audio Descriptions',
+    description:
+      'Hear descriptions of scenes read allowed.',
   },
 ]
 
@@ -302,13 +309,9 @@ function App() {
               <article className="feature-card" key={feature.number}>
                 <div className="feature-card-top">
                   <span className="feature-icon">{feature.icon}</span>
-                  <span className="feature-number">{feature.number}</span>
                 </div>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>
-                <a href="#how-it-works" className="feature-link">
-                  Learn more <span aria-hidden="true">↗</span>
-                </a>
               </article>
             ))}
           </div>
