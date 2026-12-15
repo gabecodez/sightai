@@ -21,7 +21,7 @@ const features = [
   },
   {
     number: '',
-    icon: '🔊',
+    icon: '♫',
     title: 'Audio Descriptions',
     description:
       'Hear descriptions of scenes read allowed.',
