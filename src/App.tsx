@@ -22,7 +22,7 @@ const features = [
   {
     number: '03',
     icon: '◖',
-    title: 'Blind Mode',
+    title: 'High Contrast Mode',
     description:
       'Access a dedicated experience designed around the needs of people with visual impairments.',
   },
@@ -98,7 +98,7 @@ function App() {
       <header className="navbar">
         <a className="brand" href="#home" aria-label="SightAI home">
           <img className="brand-icon" src={`${import.meta.env.BASE_URL}sightai-logo.png`} alt="" />
-          <span>Sight<span className="brand-accent">AI</span></span>
+          <span>SightAI</span>
         </a>
 
         <nav className="nav-links" aria-label="Main navigation">
@@ -214,26 +214,18 @@ function App() {
           <>
             <section className="hero section-container" id="home">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="status-dot" />
-              AI-powered accessibility
-            </div>
-
             <h1>
-              A clearer view
-              <br />
-              of <span className="text-gradient">the world.</span>
+              SightAI helps people with visual impairments better understand
+              their surroundings
             </h1>
 
             <p className="hero-description">
-              SightAI helps people with visual impairments better understand
-              their surroundings through AI-powered image descriptions and
-              accessibility-focused tools.
+              Powered by artificial intelligence
             </p>
 
             <div className="hero-actions">
               <a className="button button-primary" href="#how-it-works">
-                Explore how it works <span aria-hidden="true">→</span>
+                Learn more <span aria-hidden="true">→</span>
               </a>
               <a className="button button-secondary" href="#mission">
                 Our mission
@@ -248,11 +240,6 @@ function App() {
 
           <div className="hero-visual" aria-label="SightAI app concept">
             <div className="visual-glow" />
-
-            <div className="floating-label label-top">
-              <span className="label-symbol">✳</span>
-              AI-powered descriptions
-            </div>
 
             <div className="phone">
               <div className="phone-top">
@@ -298,11 +285,6 @@ function App() {
                 <span className="phone-tab active-tab">◉<small>Camera</small></span>
                 <span className="phone-tab">◎<small>Settings</small></span>
               </div>
-            </div>
-
-            <div className="floating-label label-bottom">
-              <span className="label-check">✓</span>
-              Designed for accessibility
             </div>
 
             <span className="decor decor-one" />
@@ -378,20 +360,18 @@ function App() {
               <article className="step">
                 <span className="step-number">02</span>
                 <div>
-                  <h3>Generate a description</h3>
+                  <h3>Confirm</h3>
                   <p>
-                    Use AI-powered image description to help interpret the
-                    visual information in your image.
+                    Confirm the image you want to analyze.
                   </p>
                 </div>
               </article>
               <article className="step">
                 <span className="step-number">03</span>
                 <div>
-                  <h3>Explore accessibly</h3>
+                  <h3>Hear it</h3>
                   <p>
-                    Use the app's available tools and Blind Mode for an
-                    experience designed with accessibility in mind.
+                    Listen to a description of the image.
                   </p>
                 </div>
               </article>
@@ -431,7 +411,7 @@ function App() {
         <div className="section-container footer-inner">
           <a className="brand footer-brand" href="#home">
             <img className="brand-icon" src={`${import.meta.env.BASE_URL}sightai-logo.png`} alt="" />
-            <span>Sight<span className="brand-accent">AI</span></span>
+            <span>SightAI</span>
           </a>
           <p>Designed with accessibility in mind.</p>
           <a href="#home" className="back-to-top">
