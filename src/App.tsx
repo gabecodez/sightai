@@ -112,7 +112,6 @@ function App() {
               <a href="#features">Features</a>
               <a href="#how-it-works">How it works</a>
               <a href="#mission">Our mission</a>
-              <a href="#legal-disclaimer">Legal Disclaimer</a>
             </>
           )}
         </nav>
@@ -148,10 +147,6 @@ function App() {
               </svg>
             )}
           </button>
-          <a className="nav-cta" href={isLegalPage ? '#home' : '#features'}>
-            {isLegalPage ? 'Back to SightAI' : 'Discover SightAI'}
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </header>
 
