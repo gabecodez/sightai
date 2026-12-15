@@ -13,13 +13,6 @@ const features = [
       'Understand the world around you with AI-generated descriptions of images and everyday surroundings.',
   },
   {
-    number: '02',
-    icon: '⌗',
-    title: 'Simple Camera Access',
-    description:
-      'Capture a photo or choose one from your gallery to get started in just a few taps.',
-  },
-  {
     number: '03',
     icon: '◖',
     title: 'High Contrast Mode',
@@ -214,7 +207,7 @@ function App() {
             </h1>
 
             <p className="hero-description">
-              SightAI offers AI-powered accessibility tools for helping those with visual impairments.
+              SightAI is an app providing AI-powered accessibility tools for helping those with visual impairments.
             </p>
 
             <div className="hero-actions">
@@ -286,8 +279,7 @@ function App() {
 
         <section className="trust-strip">
           <div className="section-container trust-inner">
-            <span>TECHNOLOGY WITH A PURPOSE</span>
-            <p>Making digital experiences more accessible, one step at a time.</p>
+            <p>This project was presented at Kutztown University&rsquo;s CSIT Demo Day.</p>
           </div>
         </section>
 
@@ -295,7 +287,7 @@ function App() {
           <div className="section-heading">
             <span className="section-kicker">WHAT SIGHTAI OFFERS</span>
             <h2>
-              More understanding.
+              A clearer view,
               <br />
               <span className="muted-heading">Fewer barriers.</span>
             </h2>
@@ -327,9 +319,7 @@ function App() {
             <div className="section-heading how-heading">
               <span className="section-kicker">HOW IT WORKS</span>
               <h2>
-                Simple steps.
-                <br />
-                <span className="muted-heading">Meaningful help.</span>
+                Our simple app flow
               </h2>
               <p>
                 SightAI aims to make getting information from an image a
@@ -379,7 +369,7 @@ function App() {
               <p>
                 SightAI is an accessibility-focused project exploring how
                 artificial intelligence can help people with visual
-                impairments access and understand visual information.
+                impairments access and understand visual information on mobile platforms.
               </p>
               <a className="button button-secondary mission-legal-link" href="#legal-disclaimer">
                 Read our Legal Disclaimer <span aria-hidden="true">→</span>
