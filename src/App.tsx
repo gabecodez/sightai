@@ -24,7 +24,7 @@ const features = [
     icon: '♫',
     title: 'Audio Descriptions',
     description:
-      'Hear descriptions of scenes read allowed.',
+      'Hear descriptions of scenes read aloud.',
   },
 ]
 
@@ -81,7 +81,7 @@ function App() {
       document.title =
         window.location.hash === '#legal-disclaimer'
           ? 'Legal Disclaimer | SightAI'
-          : 'SightAI'
+          : 'SightAI | Accessible image and audio descriptions'
     }
 
     updateRoute()
