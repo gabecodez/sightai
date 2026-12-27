@@ -397,7 +397,7 @@ function App() {
             <img className="brand-icon" src={`${import.meta.env.BASE_URL}sightai-logo.png`} alt="" />
             <span>SightAI</span>
           </a>
-          <p>Designed with accessibility in mind.</p>
+          <a className="gabe-credit" href="https://gabecodez.dev/"><img src={`${import.meta.env.BASE_URL}gabecodez.png`} width="24" height="24" alt="" />Made by @gabecodez</a>
           <a href="#home" className="back-to-top">
             Back to top ↑
           </a>
